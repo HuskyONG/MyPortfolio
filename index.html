@@ -526,7 +526,7 @@
 <script>
 const DATA = {
 
-  profilePhoto: "",
+  profilePhoto: "Stuff/pfp1.jpg",
 
   resumePDF: "Stuff/Harsh_Desai_2027_SWE_Resume.pdf",
 
@@ -668,8 +668,8 @@ function renderPhoto() {
 function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   let html = DATA.projects.map(p => {
-    const techs = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
-    const links = p.links.map(l => `<a href="${l.url}" class="project-link" target="_blank">${l.label}</a>`).join('');
+    const techs = (p.tech || []).map(t => `<span class="tech-tag">${t}</span>`).join('');
+    const links = (p.links || []).map(l => `<a href="${l.url}" class="project-link" target="_blank">${l.label}</a>`).join('');
     return `
       <div class="project-card">
         <div class="project-card-header">
